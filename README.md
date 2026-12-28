@@ -1,139 +1,75 @@
-# GomokuProjektTeam4
+# Gomoku · från spelregel till testfall
 
-Detta är ett Gomoku-spel (fem i rad) utvecklat som ett skolprojekt med fokus på kravfångst, systemanalys, use cases, modellering och testning.
+Vad händer om en spelare försöker lägga en sten där det redan ligger en? Spelet ska avvisa draget, behålla samma stenar på brädet och låta samma spelare försöka igen. [TC-03 visar hur vi kontrollerar alla tre villkoren](Docs-Krav-och-use-cases/Gomoku-krav/use-och-test-cases/TC-03%E2%80%93Ogiltigt-drag-p%C3%A5-upptagen-position.md).
 
-Repositoryt innehåller projektets dokumentation och övriga filer som användes under utvecklingsprocessen.
+I det här grupparbetet har Team 4 tagit fram krav, modeller och testfall för Gomoku (fem i rad). Här finns dokumentationen från kundintervju till acceptanstest.
 
-## Innehåll
+**[26 testfall](Docs-Krav-och-use-cases/Gomoku-krav/use-och-test-cases/Information-for-alla-tc.md) · [13 användningsfall](#användningsfall) · [Spårbarhetsmatris](Docs-Krav-och-use-cases/Gomoku-krav/09-traceability-matrix.md) · [Testbevis](Docs-Krav-och-use-cases/ACtest-och-bevis/)**
 
-* [Om hela projektet](#om-hela-projektet)
-* [Dokumentation](#dokumentation)
-* [Användningsfall](#användningsfall)
-* [Test Cases](#test-cases)
-* [UML och modeller](#uml-och-modeller)
-* [Utvecklingsprocess](#utvecklingsprocess)
-* [Projektstruktur](#projektstrukturen)
+## Testfall
 
----
+Målet är att få fem stenar i rad vågrätt, lodrätt eller diagonalt. Utöver vinstvillkoren testar vi bland annat turordning, avbrott och hur spelet hanterar användarnas val.
 
-## Om hela projektet
-Gomoku är ett brädspel för två spelare där målet är att få fem egna stenar i rad – horisontellt, vertikalt eller diagonalt.
-I projektet har vi arbetat med hur ett system kan analyseras och dokumenteras före och under utveckling. Fokus ligger därför inte bara på själva spelet, utan även på att beskriva:
-* vad användaren behöver kunna göra (FR),
-* hur användaren interagerar med systemet,
-* vilka regler systemet måste följa (BR),
-* vilka alternativa scenarier som kan uppstå (UC),
-* vilka egenskaper systemet behöver ha (FR/NFR),
-* och hur dessa scenarier kan testas (TC).
-Projektet innehåller även delar om spel mot dator, spel med en annan person, spel via länk, anonymt spelande, hantering av internetavbrott och stöd för olika enheter.
+| Scenario | Kontroll | Testfall |
+| --- | --- | --- |
+| Fem i rad | Ger alla tre riktningar vinst? | [TC-05](Docs-Krav-och-use-cases/Gomoku-krav/use-och-test-cases/TC-05%E2%80%93Fem-i-rad-horisontellt.md), [TC-06](Docs-Krav-och-use-cases/Gomoku-krav/use-och-test-cases/TC-06-fem-i-rad-vertikalt.md), [TC-07](Docs-Krav-och-use-cases/Gomoku-krav/use-och-test-cases/TC-07%E2%80%93Fem-i-rad-diagonalt.md) |
+| Nätverksavbrott | Vad händer när en spelare tappar anslutningen? | [TC-19](Docs-Krav-och-use-cases/Gomoku-krav/use-och-test-cases/TC-19%E2%80%93Internetavbrott.md) |
+| Integritet | Innehåller spellänken personuppgifter? | [TC-24](Docs-Krav-och-use-cases/Gomoku-krav/use-och-test-cases/TC-24%E2%80%93Ingen-personlig-information-i-lank.md) |
+| Avslutad match | Hur påverkar valet av kakor om spelstatus sparas? | [TC-25](Docs-Krav-och-use-cases/Gomoku-krav/use-och-test-cases/TC-25-avsluta-pagaende-match-state-sparas.md), [TC-26](Docs-Krav-och-use-cases/Gomoku-krav/use-och-test-cases/TC-26-avsluta-pagaende-match-state-sparas-inte.md) |
 
-# Dokumentation
-All dokumentation som har skapats under arbetet finns i **[Docs-Krav-och-use-cases](Docs-Krav-och-use-cases/)**.
-# Krav och systemanalys
-| Dokument                                                                                        | Beskrivning                                                                                      |
-| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| [01 – Inledning](Docs-Krav-och-use-cases/Gomoku-krav/01-inledning.md)                           | Systemets syfte, användare, problemområde och dokumentstruktur                                   |
-| [02 – Funktionella krav](Docs-Krav-och-use-cases/Gomoku-krav/02-funktionella-krav.md)           | Funktioner och beteenden som systemet ska stödja                                                 |
-| [03 – Kompletterande krav](Docs-Krav-och-use-cases/Gomoku-krav/03-kompletterande-krav.md)       | Krav för bland annat anonymt spelande, cookies, återanslutning och pausning                      |
+## Krav och systemanalys
+
+Vi utgick från en [kundintervju](Docs-Krav-och-use-cases/Gomoku-krav/intervju-krav-for-icke-funktionella/) och beskrev spelarnas mål, spelreglerna och de krav som går att verifiera. [Begreppslistan](Docs-Krav-och-use-cases/Gomoku-krav/Begreppslista/) förklarar termerna i dokumentationen.
+
+| Dokument | Beskrivning |
+| --- | --- |
+| [01 – Inledning](Docs-Krav-och-use-cases/Gomoku-krav/01-inledning.md) | Systemets syfte, användare, problemområde och dokumentstruktur |
+| [02 – Funktionella krav](Docs-Krav-och-use-cases/Gomoku-krav/02-funktionella-krav.md) | Funktioner och beteenden som systemet ska stödja |
+| [03 – Kompletterande krav](Docs-Krav-och-use-cases/Gomoku-krav/03-kompletterande-krav.md) | Krav för bland annat anonymt spelande, cookies, återanslutning och pausning |
 | [04 – Icke-funktionella krav](Docs-Krav-och-use-cases/Gomoku-krav/04-icke-funktionella-krav.md) | Krav på bland annat användarvänlighet, responsivitet, prestanda, tillförlitlighet och integritet |
-| [05 – Begreppsmodell](Docs-Krav-och-use-cases/Gomoku-krav/05-begreppsmodell.md)                 | Viktiga begrepp och deras relationer i systemet                                                  |
-| [06 – User Journey](Docs-Krav-och-use-cases/Gomoku-krav/06-user-journey.md)                     | Användarens flöde och upplevelse genom systemet                                                  |
-| [07 – Use Cases Overview](Docs-Krav-och-use-cases/Gomoku-krav/07-use-cases-overview.md)         | Översikt över projektets use cases                                                               |
-| [08 – Business Rules](Docs-Krav-och-use-cases/Gomoku-krav/08-business%20rules.md)               | Regler som systemet ska följa under en Gomoku-match                                              |
-| [09 – Traceability Matrix](Docs-Krav-och-use-cases/Gomoku-krav/09-traceability-matrix.md)       | Spårbarhet mellan krav, use cases och testfall                                                   |
+| [05 – Begreppsmodell](Docs-Krav-och-use-cases/Gomoku-krav/05-begreppsmodell.md) | Viktiga begrepp och deras relationer i systemet |
+| [06 – User Journey](Docs-Krav-och-use-cases/Gomoku-krav/06-user-journey.md) | Användarens flöde och upplevelse genom systemet |
+| [07 – Use Cases Overview](Docs-Krav-och-use-cases/Gomoku-krav/07-use-cases-overview.md) | Översikt över projektets användningsfall |
+| [08 – Business Rules](Docs-Krav-och-use-cases/Gomoku-krav/08-business%20rules.md) | Regler som systemet ska följa under en Gomoku-match |
+| [09 – Traceability Matrix](Docs-Krav-och-use-cases/Gomoku-krav/09-traceability-matrix.md) | Spårbarhet mellan krav, användningsfall och testfall |
 
-Övrig dokumentation finns i:
+## Användningsfall
 
-* Begreppslista: [Begreppslista](Docs-Krav-och-use-cases/Gomoku-krav/Begreppslista/)
-* Intervju och krav: [Intervju med kund och krav](Docs-Krav-och-use-cases/Gomoku-krav/intervju-krav-for-icke-funktionella/)
-* Kundacceptanstest: [Gomoku Kundacceptanstest](Docs-Krav-och-use-cases/Gomoku-Kundacceptanstest/)
-* AC-test och bevis: [AC-test och bevis](Docs-Krav-och-use-cases/ACtest-och-bevis/)
+Varje [användningsfall](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/) beskriver ett mål som spelaren vill uppnå och vilka alternativa förlopp som kan uppstå.
 
----
+| ID | Användningsfall |
+| --- | --- |
+| [UC-01](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-01-starta-en-match.md) | Starta en match |
+| [UC-02](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-02-spela-mot-en-dator.md) | Spela mot en dator |
+| [UC-03](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-03-valja-svarighetsgrad.md) | Välja svårighetsgrad |
+| [UC-04](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-04-anvandaren-spelar-anonym-gdpr.md) | Spela anonymt utan konto |
+| [UC-05](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-05-anvandare-for-inget-cookies.md) | Hantera cookies |
+| [UC-06](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-06-anvandaren-bjuder-in-med-lank.md) | Bjuda in en vän via länk |
+| [UC-07](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-07-spelaren-ansluta-till-en-match.md) | Ansluta till en match |
+| [UC-08](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-08-avsluta-pagaende-match.md) | Avsluta en pågående match |
+| [UC-09](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-09-spelaren-vill-fortsatta-pagaende-match.md) | Fortsätta en pågående match |
+| [UC-10](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-10-spelaren-vill-se-match-resultat.md) | Se matchresultat |
+| [UC-11](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-11-spelaren-vill-forts%C3%A4tta-efter-internetavgrott.md) | Fortsätta efter internetavbrott |
+| [UC-12](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-12%20%E2%80%93%20Spela-samma-plats.md) | Spela på samma plats |
+| [UC-13](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-13-spela-hot-seat-multiplayer.md) | Spela hot-seat multiplayer |
 
-# Användningsfall
+## UML och modeller
 
-Use cases beskriver olika mål och scenarier där en aktör interagerar med Gomoku.
+| Diagram | Syfte |
+| --- | --- |
+| [UML-översikt](Docs-Krav-och-use-cases/Gomoku-krav/UML/00-oversikt-Gomoku.md) | Översikt över projektets modeller |
+| [Sekvensdiagram](Docs-Krav-och-use-cases/Gomoku-krav/UML/01-sekvensdiagram-Gomoku.md) | Visar kommunikationen mellan systemets delar under ett drag |
+| [Aktivitetsdiagram](Docs-Krav-och-use-cases/Gomoku-krav/UML/02-aktivitetsdiagram-Gomoku.md) | Visar spelomgångens arbetsflöde och alternativa vägar |
+| [Tillståndsdiagram](Docs-Krav-och-use-cases/Gomoku-krav/UML/03-tillstandsdiagram-Gomoku.md) | Visar hur spelets olika tillstånd förändras under en match |
 
-**[Öppna mappen med alla use cases](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/)**
+## Acceptanstest
 
-| ID                                                                                                                 | Use Case                        |
-| ------------------------------------------------------------------------------------------------------------------ | ------------------------------- |
-| [UC-01](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-01-starta-en-match.md)                               | Starta en match                 |
-| [UC-02](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-02-spela-mot-en-dator.md)                            | Spela mot en dator              |
-| [UC-03](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-03-valja-svarighetsgrad.md)                          | Välja svårighetsgrad            |
-| [UC-04](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-04-anvandaren-spelar-anonym-gdpr.md)                 | Spela anonymt utan konto        |
-| [UC-05](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-05-anvandare-for-inget-cookies.md)                   | Hantera cookies                 |
-| [UC-06](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-06-anvandaren-bjuder-in-med-lank.md)                 | Bjuda in en vän via länk        |
-| [UC-07](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-07-spelaren-ansluta-till-en-match.md)                | Ansluta till en match           |
-| [UC-08](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-08-avsluta-pagaande-match.md)                        | Avsluta en pågående match       |
-| [UC-09](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-09-spelaren-vill-fortsatta-pagaande-match.md)        | Fortsätta en pågående match     |
-| [UC-10](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-10-spelaren-vill-se-match-resultat.md)               | Se matchresultat                |
-| [UC-11](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-11-spelaren-vill-fortsätta-efter-internetavgrott.md) | Fortsätta efter internetavbrott |
-| [UC-12](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-12–Spela-samma-plats.md)                           | Spela på samma plats            |
-| [UC-13](Docs-Krav-och-use-cases/Anvandningsfall-for-Gomoku/UC-13-spela-hot-seat-multiplayer.md)                    | Spela hot-seat multiplayer      |
+[Öppna kundacceptanstestet](Docs-Krav-och-use-cases/Gomoku-Kundacceptanstest/) eller [granska testbevisen](Docs-Krav-och-use-cases/ACtest-och-bevis/).
 
----
+[All projektdokumentation](Docs-Krav-och-use-cases/)
 
-# Test Cases
-
-Projektet innehåller **26 testfall (TC-01–TC-26)**. De täcker både funktionella och icke-funktionella scenarier.
-
-**[Här hittar du alla testfall](Docs-Krav-och-use-cases/Gomoku-krav/use-och-test-cases/Information-for-alla-tc.md)**
-## (:
-## (:
-## (:
-# UML och modeller
-Projektet innehåller **4 UML-diagram/dokument** som används för att beskriva systemets beteende och olika delar av spelprocessen.
-**[Här hittar du UML-översikten](Docs-Krav-och-use-cases/Gomoku-krav/UML/00-oversikt-Gomoku.md)**
-
-| Diagram                                                                                     | Syfte                                                       |
-| ------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| [UML-översikt](Docs-Krav-och-use-cases/Gomoku-krav/UML/00-oversikt-Gomoku.md)               | Översikt över projektets modeller                           |
-| [Sekvensdiagram](Docs-Krav-och-use-cases/Gomoku-krav/UML/01-sekvensdiagram-Gomoku.md)       | Visar kommunikationen mellan systemets delar under ett drag |
-| [Aktivitetsdiagram](Docs-Krav-och-use-cases/Gomoku-krav/UML/02-aktivitetsdiagram-Gomoku.md) | Visar spelomgångens arbetsflöde och alternativa vägar       |
-| [Tillståndsdiagram](Docs-Krav-och-use-cases/Gomoku-krav/UML/03-tillstandsdiagram-Gomoku.md) | Visar hur spelets olika tillstånd förändras under en match  |
-
----
-
-# Utvecklingsprocess
-
-Dokumentationen visar flera delar av den process som använts under projektet:
-
-```text
-Kundintervju
-     │
-     ▼
-Kravfångst
-     │
-     ▼
-Use Cases / user stories
-     │
-     ▼
-Business Rules
-     │
-     ▼
-User Journey
-     │
-     ▼
-UML-modellering
-     │
-     ▼
-Test Cases
-```
-
-På så sätt används olika dokumentationsformer för att beskriva samma system ur olika perspektiv:
-
-* Krav = vad systemet behöver uppfylla (FR och NFR)
-* Use Cases = hur användaren interagerar med systemet
-* Business Rules = vilka regler systemet måste följa
-* User Journey = hur användaren upplever processen
-* UML = hur olika beteenden och flöden kan modelleras
-* Test Cases = hur scenarier kan verifieras
-
----
-
-# Projektstrukturen 
+<details>
+<summary>Visa projektstrukturen</summary>
 
 ```text
 GomokuProjektTeam4/
@@ -155,8 +91,8 @@ GomokuProjektTeam4/
 │   │   ├── UC-05-anvandare-for-inget-cookies.md
 │   │   ├── UC-06-anvandaren-bjuder-in-med-lank.md
 │   │   ├── UC-07-spelaren-ansluta-till-en-match.md
-│   │   ├── UC-08-avsluta-pagaande-match.md
-│   │   ├── UC-09-spelaren-vill-fortsatta-pagaande-match.md
+│   │   ├── UC-08-avsluta-pagaende-match.md
+│   │   ├── UC-09-spelaren-vill-fortsatta-pagaende-match.md
 │   │   ├── UC-10-spelaren-vill-se-match-resultat.md
 │   │   ├── UC-11-spelaren-vill-fortsätta-efter-internetavgrott.md
 │   │   ├── UC-12 – Spela-samma-plats.md
@@ -199,3 +135,5 @@ GomokuProjektTeam4/
 ├── LICENSE
 └── README.md
 ```
+
+</details>
